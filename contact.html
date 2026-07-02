@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Submit a community support request on LifeBridge. Request blood donation, medicine supply, or volunteer assistance in your local area."/>
+  <title>Request Help — LifeBridge</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo" id="nav-logo-contact">
+      <div class="logo-icon">🌉</div>
+      <span>LifeBridge</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" id="nav-home">Home</a></li>
+      <li><a href="contact.html" class="active" id="nav-contact">Request Help</a></li>
+      <li><a href="submissions.html" id="nav-submissions">Registry</a></li>
+      <li><a href="submissions.html" class="nav-cta" id="nav-cta">📋 View Registry</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <button class="theme-toggle" id="theme-toggle-btn" title="Toggle light/dark mode" aria-label="Toggle theme">🌙</button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Mobile navigation">
+    <a href="index.html" id="mob-home">🏠 Home</a>
+    <a href="contact.html" id="mob-contact">🆘 Request Help</a>
+    <a href="submissions.html" id="mob-submissions">📋 Registry</a>
+  </div>
+
+  <!-- Page Header -->
+  <header class="page-header" aria-labelledby="contact-heading">
+    <div class="container">
+      <div class="hero-badge">🆘 Emergency Support Form</div>
+      <h1 id="contact-heading">Submit a Support Request</h1>
+      <p>Fill in the form below. Your request will be saved locally and displayed in the community registry.</p>
+    </div>
+  </header>
+
+  <!-- Form Section -->
+  <main class="form-section" aria-label="Contact form">
+    <div class="container">
+      <div class="form-card">
+
+        <!-- Progress Indicator -->
+        <div class="form-progress" aria-label="Form completion progress">
+          <div class="progress-bar" id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <span class="progress-label" id="progress-label">0% Complete</span>
+        </div>
+
+        <form id="contact-form" novalidate aria-label="Support request form">
+
+          <!-- Name -->
+          <div class="form-group" id="group-name">
+            <label for="input-name">👤 Full Name <span class="required">*</span></label>
+            <input
+              type="text"
+              id="input-name"
+              name="name"
+              placeholder="e.g. Priya Sharma"
+              autocomplete="name"
+              aria-required="true"
+              aria-describedby="error-name"
+            />
+            <div class="error-msg" id="error-name" role="alert">⚠️ Name cannot be empty</div>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group" id="group-email">
+            <label for="input-email">📧 Email Address <span class="required">*</span></label>
+            <input
+              type="email"
+              id="input-email"
+              name="email"
+              placeholder="e.g. priya@example.com"
+              autocomplete="email"
+              aria-required="true"
+              aria-describedby="error-email"
+            />
+            <div class="error-msg" id="error-email" role="alert">⚠️ Enter a valid email address</div>
+          </div>
+
+          <!-- Category -->
+          <div class="form-group" id="group-category">
+            <label for="input-category">🏷️ Support Category <span class="required">*</span></label>
+            <div class="select-wrapper">
+              <select id="input-category" name="category" aria-required="true" aria-describedby="error-category">
+                <option value="">— Select a category —</option>
+                <option value="Blood Donation">🩸 Blood Donation</option>
+                <option value="Medicine Supply">💊 Medicine Supply</option>
+                <option value="Volunteer Assistance">🤝 Volunteer Assistance</option>
+                <option value="Other">💬 Other</option>
+              </select>
+              <span class="select-arrow">▾</span>
+            </div>
+            <div class="error-msg" id="error-category" role="alert">⚠️ Please select a category</div>
+          </div>
+
+          <!-- Message -->
+          <div class="form-group" id="group-message">
+            <label for="input-message">📝 Message / Request Details <span class="required">*</span></label>
+            <textarea
+              id="input-message"
+              name="message"
+              placeholder="Describe your situation and what help you need..."
+              aria-required="true"
+              aria-describedby="error-message char-count"
+            ></textarea>
+            <div class="textarea-footer">
+              <div class="error-msg" id="error-message" role="alert">⚠️ Message cannot be empty</div>
+              <span class="char-count" id="char-count">0 / 500</span>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="btn btn-primary btn-full" id="submit-btn">
+            <span id="submit-text">🚀 Submit Request</span>
+            <span id="submit-spinner" class="spinner" hidden></span>
+          </button>
+
+        </form>
+
+        <!-- Success Banner -->
+        <div class="success-banner" id="success-banner" hidden aria-live="polite">
+          <div class="success-icon">✅</div>
+          <h3>Request Submitted!</h3>
+          <p>Your support request has been saved to the local registry.</p>
+          <div class="success-actions">
+            <a href="submissions.html" class="btn btn-primary" id="success-view-btn">📋 View Registry</a>
+            <button class="btn btn-outline" id="success-new-btn">+ New Request</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <p>Made with <span>❤️</span> for communities in need · LifeBridge © 2025</p>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
