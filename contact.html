@@ -88,6 +88,36 @@
             <div class="error-msg" id="error-email" role="alert">⚠️ Enter a valid email address</div>
           </div>
 
+          <!-- Phone Number -->
+          <div class="form-group" id="group-phone">
+            <label for="input-phone">📱 Phone / WhatsApp Number <span class="required">*</span></label>
+            <input
+              type="tel"
+              id="input-phone"
+              name="phone"
+              placeholder="e.g. +91 98765 43210"
+              autocomplete="tel"
+              aria-required="true"
+              aria-describedby="error-phone"
+            />
+            <div class="error-msg" id="error-phone" role="alert">⚠️ Enter a valid 10-digit phone number</div>
+          </div>
+
+          <!-- Location / Address -->
+          <div class="form-group" id="group-address">
+            <label for="input-address">📍 Hospital / Address / City <span class="required">*</span></label>
+            <input
+              type="text"
+              id="input-address"
+              name="address"
+              placeholder="e.g. Ward 4, City Care Hospital, Pune"
+              autocomplete="street-address"
+              aria-required="true"
+              aria-describedby="error-address"
+            />
+            <div class="error-msg" id="error-address" role="alert">⚠️ Please provide location or hospital name</div>
+          </div>
+
           <!-- Category -->
           <div class="form-group" id="group-category">
             <label for="input-category">🏷️ Support Category <span class="required">*</span></label>
