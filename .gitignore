@@ -1,0 +1,16 @@
+# Interview preparation guides, PDFs, reports and slides (kept locally)
+*.pdf
+*.pptx
+*Interview*
+*Guide*
+*Report*
+*presentation*
+*slides*
+linkedin_description.md
+generate_pptx.py
+lifebridge
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+*.log
